@@ -136,7 +136,12 @@
   cards.forEach((card) => {
     $(".card-face", card).addEventListener("click", () => {
       const open = !card.hasAttribute("data-open");
+      // Closing an open card above this one makes the page much shorter. Keep this
+      // card where it was on screen so the page doesn't jump, then open it.
+      const before = card.getBoundingClientRect().top;
       cards.forEach((c) => { if (c !== card) setCard(c, false); });
+      const shift = card.getBoundingClientRect().top - before;
+      if (Math.abs(shift) > 1) window.scrollTo({ top: scrollY + shift, behavior: "instant" });
       setCard(card, open);
       if (open || card.getBoundingClientRect().top < 0) {
         card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
