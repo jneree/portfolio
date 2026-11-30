@@ -279,7 +279,7 @@ def stages(co):
 
 
 def count_line(co):
-    items = [i for _, rows in stages(co) for _, its in rows for i in its]
+    items = [i for _, rows in stages(co) for _, its in rows for i in its] + co["rows"].get("unboxing", [])
     v = sum(1 for i in items if i["type"] == "vid")
     n = len(items) - v
     line = f'{n} photo{"" if n == 1 else "s"}'
@@ -302,6 +302,9 @@ def card(co):
             f'aria-label="Enlarge: {esc(v["cap"])}">{video_tag(media(v), "")}<span class="badge">Video</span></button>'
             f'<figcaption>{esc(v["cap"])}</figcaption></figure>'
             for v in co["loops"]) + "</div>"
+    unboxing = ""
+    if co["rows"].get("unboxing"):
+        unboxing = f'<div class="unboxing">{row("Unboxing", co["rows"]["unboxing"])}</div>'
     st = ""
     for i, (phase, rows) in enumerate(stages(co)):
         cats = "".join(row(label, items) for label, items in rows)
@@ -324,6 +327,7 @@ def card(co):
         <div class="split card-intro"><div aria-hidden="true"></div><p class="light">{esc(co["intro"])}</p></div>
         <div class="facts">{facts}</div>
         {loops}
+        {unboxing}
         <div class="stages">{st}</div>
       </div>
     </section>"""

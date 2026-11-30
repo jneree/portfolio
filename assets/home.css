@@ -164,6 +164,8 @@ figcaption { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--
 .loops { margin-top: 96px; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
 .loops .zoom video { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--r); background: #E2E2DE; }
 
+.unboxing { margin-top: 96px; }
+.unboxing .cat { margin-bottom: 0; }
 .stages { margin-top: 96px; border-top: 1px solid var(--line); }
 .stage { border-bottom: 1px solid var(--line); }
 .stage-head {
@@ -273,7 +275,7 @@ figcaption { margin-top: 12px; font-size: 15px; line-height: 1.45; color: var(--
   .card-face { padding: 28px 20px 32px; }
   .card-face > img { height: 240px; flex-basis: 100%; }
   .card-body { padding: 8px 20px 56px; }
-  .card-intro, .facts, .loops, .stages { margin-top: 56px; }
+  .card-intro, .facts, .loops, .unboxing, .stages { margin-top: 56px; }
   .stage-head { min-height: 80px; font-size: 26px; }
   .photos { padding: 96px 0 104px; }
   .lb-stage { padding: 56px 8px 8px; }

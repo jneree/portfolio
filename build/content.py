@@ -58,7 +58,6 @@ CATEGORIES = [
 PHASES = [
     ("Development", ["design", "electronics", "ux", "packaging", "accessories"]),
     ("Manufacturing", ["prototypes", "molding", "production", "team"]),
-    ("Launch", ["unboxing"]),
 ]
 
 NOW = {
