@@ -62,6 +62,68 @@
     update();
   });
 
+  // Photo rows: arrows, a position count ("1–3 of 9"), and dragging with the mouse
+  const rows = $$("[data-row]").map((row) => {
+    const strip = $(".strip", row);
+    const prev = $(".arrow.prev", row);
+    const next = $(".arrow.next", row);
+    const count = $(".row-count", row);
+    const tiles = $$(".tile", strip);
+    const update = () => {
+      if (!strip.clientWidth) return;
+      const max = strip.scrollWidth - strip.clientWidth;
+      row.classList.toggle("fits", max < 8);
+      prev.disabled = strip.scrollLeft < 8;
+      next.disabled = strip.scrollLeft > max - 8;
+      if (!count) return;
+      if (max < 8) { count.textContent = count.dataset.label; return; }
+      // Tiles whose middle is on screen
+      const seen = tiles.map((t, i) => {
+        const r = t.getBoundingClientRect();
+        const mid = r.left + r.width / 2;
+        return mid > 0 && mid < innerWidth ? i + 1 : 0;
+      }).filter(Boolean);
+      if (seen.length) {
+        const a = seen[0], b = seen[seen.length - 1];
+        count.textContent = (a === b ? a : `${a}–${b}`) + ` of ${tiles.length}`;
+      }
+    };
+    const step = (dir) => strip.scrollBy({ left: dir * strip.clientWidth * 0.7, behavior: reduceMotion ? "auto" : "smooth" });
+    prev.addEventListener("click", () => step(-1));
+    next.addEventListener("click", () => step(1));
+    strip.addEventListener("scroll", update, { passive: true });
+
+    // Drag with the mouse; a drag must not open the photo
+    let x0 = 0, s0 = 0, down = false, moved = false;
+    strip.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      down = true; moved = false; x0 = e.clientX; s0 = strip.scrollLeft;
+      e.preventDefault();
+    });
+    addEventListener("mousemove", (e) => {
+      if (!down) return;
+      const dx = e.clientX - x0;
+      if (!moved && Math.abs(dx) < 5) return;
+      moved = true;
+      strip.classList.add("dragging");
+      strip.scrollLeft = s0 - dx;
+    });
+    addEventListener("mouseup", () => {
+      if (!down) return;
+      down = false;
+      // Let the click that follows a drag pass before photos become clickable again
+      setTimeout(() => { strip.classList.remove("dragging"); moved = false; }, 0);
+    });
+    strip.addEventListener("click", (e) => {
+      if (moved) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    return update;
+  });
+  function refreshRows() { rows.forEach((update) => update()); }
+  addEventListener("resize", refreshRows);
+  addEventListener("load", refreshRows);
+  refreshRows();
+
   // Company cards: open one at a time
   const cards = $$("[data-card]");
   const setCard = (card, open) => {
@@ -69,6 +131,7 @@
     $(".card-body", card).hidden = !open;
     $(".card-face", card).setAttribute("aria-expanded", String(open));
     $(".cta", card).textContent = open ? "Close" : "Open project";
+    refreshRows();
   };
   cards.forEach((card) => {
     $(".card-face", card).addEventListener("click", () => {
@@ -109,6 +172,7 @@
         $(".stage-body", el).hidden = !on;
         $(".stage-head", el).setAttribute("aria-expanded", String(on));
       });
+      refreshRows();
     });
   });
 

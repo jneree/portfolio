@@ -233,6 +233,28 @@ def strip(items):
     return f'<div class="strip" data-gallery>{"".join(tile(i) for i in items)}</div>'
 
 
+ARROWS = ('<button class="arrow prev" type="button" aria-label="Previous photos">' + CHEV.format(16, 1.4) + '</button>'
+          '<button class="arrow next" type="button" aria-label="Next photos">' + CHEV.format(16, 1.4) + '</button>')
+
+
+def row_count(items):
+    v = sum(1 for i in items if i["type"] == "vid" or i["src"].lower().endswith(".gif"))
+    n = len(items) - v
+    parts = []
+    if n:
+        parts.append(f'{n} photo{"" if n == 1 else "s"}')
+    if v:
+        parts.append(f'{v} video{"" if v == 1 else "s"}')
+    return ", ".join(parts)
+
+
+def row(label, items):
+    """A category: title, count and arrows on one line, then the photos."""
+    return (f'<div class="cat" data-row><div class="row-head"><h4>{esc(label)}</h4>'
+            f'<div class="row-nav"><span class="row-count" data-label="{row_count(items)}">{row_count(items)}</span>{ARROWS}</div></div>'
+            f'{strip(items)}</div>')
+
+
 def site_link(url):
     domain = url.split("//")[1].strip("/").replace("www.", "")
     return f'<a class="pill" href="{url}" rel="noopener" target="_blank">{domain} <span aria-hidden="true">↗</span></a>'
@@ -283,7 +305,7 @@ def card(co):
     st = ""
     for i, (phase, rows) in enumerate(stages(co)):
         first = i == 0
-        cats = "".join(f'<div class="split cat"><h4>{esc(label)}</h4>{strip(items)}</div>' for label, items in rows)
+        cats = "".join(row(label, items) for label, items in rows)
         st += (f'<div class="stage" data-stage{" data-open" if first else ""}>'
                f'<button class="stage-head" type="button" aria-expanded="{"true" if first else "false"}" '
                f'aria-controls="{cid}-{i}">{phase}{CHEV.format(20, 1.25)}</button>'
@@ -328,7 +350,7 @@ def hero_section():
 def now_section():
     n = C.NOW
     return f"""
-<section class="now" id="{n["id"]}" data-section>
+<section class="now" id="{n["id"]}" data-section data-row>
   <div class="wrap">
     <h2 class="title">{esc(n["chapter"])}</h2>
     <div class="now-row">
@@ -341,6 +363,7 @@ def now_section():
       <p class="light">{esc(n["intro"])}</p>
     </div>
   </div>
+  <div class="wrap now-nav"><div class="row-nav">{ARROWS}</div></div>
   <div class="now-strip">{strip(n["items"])}</div>
 </section>"""
 
@@ -350,9 +373,11 @@ def before_section():
     by_id = {c["id"]: c for c in C.COMPANIES}
     cards = "".join(card(by_id[i]) for i in C.CARD_ORDER)
     return f"""
-<section class="before wrap">
-  <h2 class="title">{esc(b["chapter"])}</h2>
-  <p class="lede">{esc(b["sub"])}</p>
+<section class="before">
+  <div class="wrap">
+    <h2 class="title">{esc(b["chapter"])}</h2>
+    <p class="lede">{esc(b["sub"])}</p>
+  </div>
   <div class="cards">{cards}
   </div>
 </section>"""
