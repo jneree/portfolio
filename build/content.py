@@ -129,9 +129,11 @@ COMPANIES = [
         ],
         "rows": {
             "design": [
-                img("Ryder/12_drawing3.png", "Foam mockups to lock the volume and how it sits in the hand."),
+                img("Ryder/12_drawing3.png", "Foam mockups to lock the volume and how it sits in the hand.",
+                    crop=(0, 48, 3146, 1772)),
                 img("Ryder/15_design-process.jpg", "Shape studies on the table during a design review."),
-                img("Ryder/11_rendering.png", "CMF direction: finishes, materials and the references we benchmarked."),
+                img("Ryder/11_rendering.png", "CMF direction: finishes, materials and the references we benchmarked.",
+                    crop=(0, 38, 3144, 1769)),
                 img("Ryder/13_prototyping2.jpg", "Looks-like prototype, checking proportions in hand."),
                 img("Ryder/14_902ddb81-9859-42fa-970e-590bead8fb7b.png", "The back, with the embossed logo."),
                 img("Ryder/10_dscf9812.jpg", "CNC aluminium frames and tempered glass before assembly."),

@@ -248,10 +248,10 @@
    2048
   ]
  },
- "ryder-11-rendering": {
-  "h": 1772,
+ "ryder-11-rendering-crop": {
+  "h": 1731,
   "kind": "img",
-  "slug": "ryder-11-rendering",
+  "slug": "ryder-11-rendering-crop",
   "w": 3144,
   "widths": [
    640,
@@ -259,10 +259,10 @@
    2048
   ]
  },
- "ryder-12-drawing3": {
-  "h": 1772,
+ "ryder-12-drawing3-crop": {
+  "h": 1724,
   "kind": "img",
-  "slug": "ryder-12-drawing3",
+  "slug": "ryder-12-drawing3-crop",
   "w": 3146,
   "widths": [
    640,

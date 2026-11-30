@@ -162,16 +162,13 @@
     hint.observe(cards[1]);
   }
 
-  // Stages inside a card: one open at a time
+  // Stages inside a card: all open at first, each one closes and opens on its own
   $$("[data-stage]").forEach((stage) => {
     $(".stage-head", stage).addEventListener("click", () => {
       const open = !stage.hasAttribute("data-open");
-      $$("[data-stage]", stage.parentElement).forEach((el) => {
-        const on = el === stage && open;
-        el.toggleAttribute("data-open", on);
-        $(".stage-body", el).hidden = !on;
-        $(".stage-head", el).setAttribute("aria-expanded", String(on));
-      });
+      stage.toggleAttribute("data-open", open);
+      $(".stage-body", stage).hidden = !open;
+      $(".stage-head", stage).setAttribute("aria-expanded", String(open));
       refreshRows();
     });
   });

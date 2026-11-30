@@ -304,12 +304,11 @@ def card(co):
             for v in co["loops"]) + "</div>"
     st = ""
     for i, (phase, rows) in enumerate(stages(co)):
-        first = i == 0
         cats = "".join(row(label, items) for label, items in rows)
-        st += (f'<div class="stage" data-stage{" data-open" if first else ""}>'
-               f'<button class="stage-head" type="button" aria-expanded="{"true" if first else "false"}" '
+        st += (f'<div class="stage" data-stage data-open>'
+               f'<button class="stage-head" type="button" aria-expanded="true" '
                f'aria-controls="{cid}-{i}">{phase}{CHEV.format(20, 1.25)}</button>'
-               f'<div class="stage-body" id="{cid}-{i}"{"" if first else " hidden"}>{cats}</div></div>')
+               f'<div class="stage-body" id="{cid}-{i}">{cats}</div></div>')
     return f"""
     <section class="card" id="{cid}" data-card data-section style="--c1:{c1};--c2:{c2}">
       <button class="card-face" type="button" aria-expanded="false" aria-controls="{cid}-body">
