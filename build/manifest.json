@@ -65,6 +65,17 @@
    1280
   ]
  },
+ "dl-send-transaction": {
+  "h": 852,
+  "kb": 140,
+  "kind": "vid",
+  "slug": "dl-send-transaction",
+  "w": 1280,
+  "widths": [
+   640,
+   1280
+  ]
+ },
  "dl-unboxing-ryder": {
   "h": 720,
   "kb": 3528,

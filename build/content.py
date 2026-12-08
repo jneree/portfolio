@@ -147,6 +147,8 @@ COMPANIES = [
                 img("Ryder/21_dscf0876.jpg", "Coil modules before final assembly."),
             ],
             "ux": [
+                vid("dl/send-transaction.mp4", "Sending a transaction: approve it on the screen, hold to sign, "
+                    "then tap Ryder One on the phone.", wide=True),
                 img("Ryder/01_app_ryder.png", "Ryder One and the Ryder app."),
                 img("Ryder/04_screenshot_2026-07-03_at_5.28.51_pm.png", "Tap to sign. Every transaction is confirmed on the device, over encrypted NFC."),
                 img("Ryder/19_img_0817.jpg", "On-device flow: creating a wallet."),
@@ -347,6 +349,24 @@ COMPANIES = [
         },
     },
 ]
+
+# New top of the home page (preview.html until it replaces the current one).
+HERO = {
+    "lines": ["I take hardware", "from the first sketch", "to mass production."],
+    "pills": [("200,000+", "devices shipped"), ("Red Dot", "Design Award 2026"), ("10+ years", "in hardware")],
+    # {co:id} becomes the company's logo and name, linking to its card; *word* is set in italic serif.
+    "lead": "I grew up in France and live in Singapore. For *ten years* I built consumer electronics "
+            "between Hong Kong and *Shenzhen*, at {co:soundbrenner}, {co:transcelestial} and {co:ryder}: "
+            "industrial design, electronics, packaging, factories. Now I'm building {co:larkin}. "
+            "And I photograph *everything* I ship.",
+    "media": vid("Ryder/IMG_5012.MOV", "Checking the first shots off the tool, Ryder One.", 14, 10),
+}
+COMPANY_LOGOS = {
+    "larkin": ("Larkin", "assets/logos/larkin.svg"),
+    "ryder": ("Ryder", "assets/logos/ryder.svg"),
+    "soundbrenner": ("Soundbrenner", "assets/logos/soundbrenner.png"),
+    "transcelestial": ("Transcelestial", "assets/logos/transcelestial.png"),
+}
 
 # Home page: the order of the company cards, and each card's colour (top and bottom of its gradient).
 CARD_ORDER = ["ryder", "soundbrenner", "transcelestial"]

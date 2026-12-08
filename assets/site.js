@@ -149,6 +149,17 @@
     });
   });
 
+  // Company links in the story open their card
+  $$('a.co[href^="#"]').forEach((a) => {
+    a.addEventListener("click", (e) => {
+      const card = document.getElementById(a.hash.slice(1));
+      if (!card || !card.hasAttribute("data-card")) return;
+      e.preventDefault();
+      if (!card.hasAttribute("data-open")) $(".card-face", card).click();
+      else card.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+    });
+  });
+
   // Hint that the cards open: when the stack first comes into view, each card
   // opens a little to show the start of its story, then closes, one after the other.
   cards.forEach((card) => {

@@ -441,9 +441,10 @@ NAV = [("larkin", "Larkin"), ("ryder", "Ryder"), ("soundbrenner", "Soundbrenner"
        ("transcelestial", "Transcelestial"), ("photography", "Photography"), ("video", "Video")]
 
 
-def head(title, description, canonical, og_image, p, fonts, css, v):
+def head(title, description, canonical, og_image, p, fonts, css, v, extra="", html_class=""):
+    cls = f' class="{html_class}"' if html_class else ""
     return f"""<!doctype html>
-<html lang="en">
+<html lang="en"{cls}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -462,7 +463,7 @@ def head(title, description, canonical, og_image, p, fonts, css, v):
 <link href="{fonts}" rel="stylesheet">
 <link rel="stylesheet" href="{p}assets/{css}?v={v}">
 <script defer src="{p}assets/site.js?v={v}"></script>
-</head>"""
+{extra}</head>"""
 
 
 LIGHTBOX = """<dialog class="lb" aria-label="Image viewer">
@@ -499,14 +500,51 @@ def page(title, description, body, p="", og_image="img/og.jpg", canonical=""):
 """
 
 
-def build_index():
+def hero_v2():
+    """Centred top: avatar, three-line headline, number pills, a story with company logos, a video card."""
+    h = C.HERO
+    pm = media(C.SITE["portrait"])
+    lines = "".join(f'<span class="ln-mask"><span class="ln">{esc(l)}</span></span>' for l in h["lines"])
+    pills = "".join(f'<li class="h-pill"><b>{esc(a)}</b> {esc(b)}</li>' for a, b in h["pills"])
+
+    def co(m):
+        name, logo = C.COMPANY_LOGOS[m.group(1)]
+        return (f'<a class="co" href="#{m.group(1)}"><img class="co-icon" src="{logo}" alt="" width="20" height="20">'
+                f'{esc(name)}</a>')
+    lead = esc(h["lead"])
+    lead = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", lead)
+    lead = re.sub(r"\{co:(\w+)\}", co, lead)
+    mv = media(h["media"])
+    poster = f"img/{mv['slug']}-{[W for W in mv['widths'] if W <= 1280][-1]}.webp"
+    return f"""
+<section class="hero2" id="top">
+  <div class="h-avatar">{img_tag(pm, "", "128px", "Julien Nérée", eager=True)}</div>
+  <h1 class="h-title" aria-label="{esc(" ".join(h["lines"]))}">{lines}</h1>
+  <ul class="h-pills" aria-label="In numbers">{pills}</ul>
+  <p class="h-lead">{lead}</p>
+  <figure class="h-media">
+    <video muted loop playsinline autoplay preload="auto" poster="{poster}" src="video/{mv['slug']}.mp4" width="{mv['w']}" height="{mv['h']}"></video>
+    <figcaption>{esc(h["media"]["cap"])}</figcaption>
+  </figure>
+</section>"""
+
+
+def build_index(out="index.html", hero=None, preview=False):
     s = C.SITE
-    v = asset_version(("assets/home.css", "assets/site.js"))
+    v = asset_version(("assets/home.css", "assets/site.js", "assets/hero2.css", "assets/intro.js"))
     nav = "".join(f'<a href="#{i}">{n}</a>' for i, n in NAV)
     fonts = "https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&display=swap"
-    body = hero_section() + now_section() + before_section() + photos_section() + videos_section() + about_section()
+    extra, html_class = "", ""
+    if preview:
+        fonts = ("https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600"
+                 "&family=Instrument+Serif:ital@1&display=swap")
+        extra = (f'<link rel="stylesheet" href="assets/hero2.css?v={v}">\n'
+                 f'<script defer src="assets/intro.js?v={v}"></script>\n'
+                 '<script>setTimeout(function(){document.documentElement.classList.remove("is-intro")},4500)</script>\n')
+        html_class = "is-intro"
+    body = (hero or hero_section)() + now_section() + before_section() + photos_section() + videos_section() + about_section()
     links = "".join(f'<a href="{u}" rel="noopener" target="_blank">{n}</a>' for n, u in s["links"])
-    html = f"""{head(s["title"], s["description"], "", "img/og.jpg", "", fonts, "home.css", v)}
+    html = f"""{head(s["title"], s["description"], "", "img/og.jpg", "", fonts, "home.css", v, extra, html_class)}
 <body>
 <header class="top">
   <div class="wrap top-inner">
@@ -524,7 +562,7 @@ def build_index():
 </body>
 </html>
 """
-    (ROOT / "index.html").write_text(html)
+    (ROOT / out).write_text(html)
 
 
 PH = re.compile(r"\{\{(img|video):([^|}]+)\|?([^}]*)\}\}")
@@ -585,6 +623,7 @@ def main():
     IMG.mkdir(exist_ok=True)
     VID.mkdir(exist_ok=True)
     build_index()
+    build_index("preview.html", hero_v2, preview=True)
     build_articles()
     build_og()
     # Drop outputs of media that content.py no longer uses.
