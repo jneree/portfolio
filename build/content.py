@@ -415,6 +415,7 @@ PHOTOS = [
     img("Soundbrenner/62_Tuner.jpg", "Soundbrenner Core, tuner"),
     img("Ryder/16_dscf1015.jpg", "Ryder One, exploded"),
     img("Soundbrenner/56_Steel_closeup-scaled.jpg", "Soundbrenner Core Steel"),
+    img("Ryder/01_app_ryder.png", "Ryder One and the Ryder app"),
     img("Soundbrenner/65_Live-drums.jpg", "Soundbrenner Core, live"),
     img("Ryder/21_dscf0876.jpg", "Ryder One, coil modules"),
     img("Soundbrenner/59_SideSteel.jpg", "Soundbrenner Core Steel"),
