@@ -75,7 +75,7 @@
         words.push(s);
       });
       node.replaceWith(frag);
-    } else if (node.nodeName === "EM") {
+    } else if (node.nodeName === "EM" || (node.classList && node.classList.contains("nb"))) {
       node.style.display = "inline-block";
       words.push(node);
     }

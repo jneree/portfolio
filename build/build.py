@@ -511,9 +511,12 @@ def hero_v2():
         name, logo = C.COMPANY_LOGOS[m.group(1)]
         return (f'<a class="co" href="#{m.group(1)}"><img class="co-icon" src="{logo}" alt="" width="20" height="20">'
                 f'{esc(name)}</a>')
-    lead = esc(h["lead"])
+    # Hold the last three words together so the paragraph never ends on a short line.
+    head_words, tail = h["lead"].rsplit(" ", 3)[0], " ".join(h["lead"].rsplit(" ", 3)[1:])
+    lead = esc(head_words) + " \x00" + esc(tail) + "\x01"
     lead = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", lead)
     lead = re.sub(r"\{co:(\w+)\}", co, lead)
+    lead = lead.replace("\x00", '<span class="nb">').replace("\x01", "</span>")
     mv = media(h["media"])
     poster = f"img/{mv['slug']}-{[W for W in mv['widths'] if W <= 1280][-1]}.webp"
     return f"""
