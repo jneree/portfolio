@@ -352,6 +352,8 @@ COMPANIES = [
 
 # New top of the home page (preview.html until it replaces the current one).
 HERO = {
+    # Avatar: the portrait cropped to the face so it reads at 64 px.
+    "avatar": img("me/julien-portrait.png", "Julien Nérée", crop=(228, 60, 668, 500)),
     "lines": ["I bring ideas", "from a napkin sketch", "to mass production."],
     "pills": [("200,000+", "devices shipped"), ("Red Dot", "Design Award 2026"), ("10+ years", "in hardware")],
     # {co:id} becomes the company's logo and name, linking to its card; *word* is set in italic serif.
@@ -359,7 +361,7 @@ HERO = {
             "between Hong Kong and *Shenzhen*, at {co:soundbrenner}, {co:transcelestial} and {co:ryder}: "
             "industrial design, electronics, packaging, factories. Now I'm building {co:larkin}. "
             "And I photograph *everything* I ship.",
-    "media": vid("me/hero-factory-3.mp4", "On the production line with our factory team."),
+    "media": vid("me/hero-factory-4.mp4", "On the production line with our factory team."),
 }
 COMPANY_LOGOS = {
     "larkin": ("Larkin", "assets/logos/larkin.svg"),

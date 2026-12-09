@@ -139,25 +139,24 @@
    1400
   ]
  },
- "me-hero-factory-3": {
+ "me-hero-factory-4": {
   "h": 800,
-  "kb": 2630,
+  "kb": 2605,
   "kind": "vid",
-  "slug": "me-hero-factory-3",
+  "slug": "me-hero-factory-4",
   "w": 1280,
   "widths": [
    640,
    1280
   ]
  },
- "me-julien-portrait": {
-  "h": 1120,
+ "me-julien-portrait-crop": {
+  "h": 440,
   "kind": "img",
-  "slug": "me-julien-portrait",
-  "w": 896,
+  "slug": "me-julien-portrait-crop",
+  "w": 440,
   "widths": [
-   640,
-   896
+   440
   ]
  },
  "ryder-01-app-ryder": {

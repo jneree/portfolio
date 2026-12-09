@@ -21,7 +21,7 @@ body { background: var(--bg); }
   display: flex; flex-direction: column; align-items: center; text-align: center;
 }
 .h-avatar { width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: var(--pill); }
-.h-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.h-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Always three lines: the font shrinks so the longest line fits the column */
 .h-title {

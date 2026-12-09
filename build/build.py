@@ -503,7 +503,7 @@ def page(title, description, body, p="", og_image="img/og.jpg", canonical=""):
 def hero_v2():
     """Centred top: avatar, three-line headline, number pills, a story with company logos, a video card."""
     h = C.HERO
-    pm = media(C.SITE["portrait"])
+    pm = media(h.get("avatar") or C.SITE["portrait"])
     lines = "".join(f'<span class="ln-mask"><span class="ln">{esc(l)}</span></span>' for l in h["lines"])
     pills = "".join(f'<li class="h-pill"><b>{esc(a)}</b> {esc(b)}</li>' for a, b in h["pills"])
 
