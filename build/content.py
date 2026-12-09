@@ -24,7 +24,7 @@ SITE = {
                    "Ryder, Transcelestial, Soundbrenner, and now Larkin.",
     "url": "https://julneree.com/",
     "name": "Julien Nérée",
-    "statement": "I take hardware from the first sketch to mass production.",
+    "statement": "I bring ideas from a napkin sketch to mass production.",
     "sub": "From France, based in Singapore. Ten years building "
            "consumer electronics between Hong Kong and Shenzhen: industrial design, "
            "electronics, packaging, factories. I also photograph what I ship.",
@@ -352,14 +352,14 @@ COMPANIES = [
 
 # New top of the home page (preview.html until it replaces the current one).
 HERO = {
-    "lines": ["I take hardware", "from the first sketch", "to mass production."],
+    "lines": ["I bring ideas", "from a napkin sketch", "to mass production."],
     "pills": [("200,000+", "devices shipped"), ("Red Dot", "Design Award 2026"), ("10+ years", "in hardware")],
     # {co:id} becomes the company's logo and name, linking to its card; *word* is set in italic serif.
     "lead": "I grew up in France and live in Singapore. For *ten years* I built consumer electronics "
             "between Hong Kong and *Shenzhen*, at {co:soundbrenner}, {co:transcelestial} and {co:ryder}: "
             "industrial design, electronics, packaging, factories. Now I'm building {co:larkin}. "
             "And I photograph *everything* I ship.",
-    "media": vid("Ryder/IMG_5012.MOV", "Checking the first shots off the tool, Ryder One.", 14, 10),
+    "media": vid("me/hero-factory-3.mp4", "On the production line with our factory team."),
 }
 COMPANY_LOGOS = {
     "larkin": ("Larkin", "assets/logos/larkin.svg"),

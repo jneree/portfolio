@@ -622,8 +622,7 @@ def build_og():
 def main():
     IMG.mkdir(exist_ok=True)
     VID.mkdir(exist_ok=True)
-    build_index()
-    build_index("preview.html", hero_v2, preview=True)
+    build_index("index.html", hero_v2, preview=True)
     build_articles()
     build_og()
     # Drop outputs of media that content.py no longer uses.

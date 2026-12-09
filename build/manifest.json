@@ -139,6 +139,17 @@
    1400
   ]
  },
+ "me-hero-factory-3": {
+  "h": 800,
+  "kb": 2630,
+  "kind": "vid",
+  "slug": "me-hero-factory-3",
+  "w": 1280,
+  "widths": [
+   640,
+   1280
+  ]
+ },
  "me-julien-portrait": {
   "h": 1120,
   "kind": "img",
