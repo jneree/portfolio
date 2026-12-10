@@ -416,17 +416,30 @@ def videos_section():
 </section>"""
 
 
+SOCIAL_ICONS = {
+    "LinkedIn": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 3.6a2.1 2.1 0 1 1-4.2 0 2.1 2.1 0 0 1 4.2 0ZM1.1 8h3.8v13H1.1V8Zm6.3 0H11v1.8h.1c.5-.9 1.8-2.1 3.8-2.1 4 0 4.8 2.6 4.8 6.1V21h-3.8v-6.3c0-1.5 0-3.4-2.1-3.4s-2.4 1.6-2.4 3.3V21H7.4V8Z"/></svg>',
+    "Instagram": '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>',
+    "X": '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 2.5h3.2l-7 8 8.2 11h-6.4l-5-6.6-5.8 6.6H1.8l7.5-8.6L1.4 2.5H8l4.6 6 5.2-6Zm-1.1 17.1h1.8L7.4 4.3H5.5l11.2 15.3Z"/></svg>',
+}
+
+
 def about_section():
+    """Closing block in the top's style: round photo, short title, one paragraph, social pills."""
     a = C.ABOUT
     pm = media(a["portrait"])
-    links = "".join(f'<a href="{u}" rel="noopener" target="_blank">{n} ↗</a>' for n, u in C.SITE["links"])
+    lead = esc(a["lead"])
+    lead = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", lead)
+    head_words, tail = lead.rsplit(" ", 3)[0], " ".join(lead.rsplit(" ", 3)[1:])
+    lead = f'{head_words} <span class="nb">{tail}</span>'
+    socials = "".join(
+        f'<a class="h-pill o-social" href="{u}" rel="noopener" target="_blank">{SOCIAL_ICONS.get(n, "")}<b>{esc(n)}</b></a>'
+        for n, u in C.SITE["links"])
     return f"""
-<section class="about wrap" id="about">
-  <div class="split">
-    <div>{img_tag(pm, "", "120px", "Julien Nérée", cls="about-photo")}</div>
-    <div class="about-text">{"".join(f'<p class="light">{esc(t)}</p>' for t in a["text"])}
-      <p class="links">{links}</p></div>
-  </div>
+<section class="outro" id="about">
+  <div class="o-photo">{img_tag(pm, "", "192px", "Julien Nérée")}</div>
+  <h2 class="o-title">{esc(a["title"])}</h2>
+  <p class="h-lead o-lead">{lead}</p>
+  <div class="h-pills o-socials">{socials}</div>
 </section>"""
 
 
@@ -559,7 +572,6 @@ def build_index(out="index.html", hero=None, preview=False):
 <main>{body}</main>
 <footer class="foot wrap">
   <span>© 2026 Julien Nérée</span>
-  <span>{links}</span>
 </footer>
 {LIGHTBOX}
 </body>

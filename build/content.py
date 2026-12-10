@@ -357,8 +357,8 @@ HERO = {
     "lines": ["I bring ideas", "from a napkin sketch", "to mass production."],
     "pills": [("200,000+", "devices shipped"), ("Red Dot", "Design Award 2026"), ("10+ years", "in hardware")],
     # {co:id} becomes the company's logo and name, linking to its card; *word* is set in italic serif.
-    "lead": "I grew up in France and live in Singapore. For *ten years* I built consumer electronics "
-            "between Hong Kong and *Shenzhen*, at {co:soundbrenner}, {co:transcelestial} and {co:ryder}: "
+    "lead": "I grew up in France and now live between *Shenzhen* and Singapore. For *ten years* I built "
+            "consumer electronics at {co:soundbrenner}, {co:transcelestial} and {co:ryder}: "
             "industrial design, electronics, packaging, factories. Now I'm building {co:larkin}. "
             "And I photograph *everything* I ship.",
     "media": vid("me/hero-factory-4.mp4", "On the production line with our factory team."),
@@ -435,13 +435,9 @@ PHOTOS = [
 
 ABOUT = {
     "portrait": img("Ryder/32_julien11_2.jpg", "Julien Nérée"),
-    "text": [
-        "I grew up in the French countryside and studied engineering in Paris. Since 2015 I've "
-        "lived between Hong Kong, Shenzhen and Singapore, building products with the people who "
-        "manufacture them.",
-        "I like the whole thing: the first sketch, the DFM meeting that kills half the ideas, the "
-        "first 20 units off the line, and the photo that finally makes it look as good as it is.",
-    ],
+    # Closing block, styled like the top: a short title, one paragraph, social links.
+    "title": "Stay in touch.",
+    "lead": "To reach me or follow what I'm building next, find me here.",
     "before": [
         ("2021", "Entrepreneur First, Singapore", "Founder in residence. Started a solar venture. It didn't work out, I learned a lot."),
         ("2017", "Sofar Sounds, Hong Kong", "City leader. Launched it in Hong Kong on the side, monthly shows, all sold out."),
